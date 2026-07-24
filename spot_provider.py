@@ -12,7 +12,7 @@ class SpotProvider:
         self.start_date = start_date
         self.end_date = end_date
 
-    @staticmethod
+    @staticmethod #permet de mettre en cache les tickers et leurs sport independemment de l'init
     @lru_cache(maxsize=None)
     def _download(tickers, start, end):
         return yf.download(list(tickers), start=start, end=end)['Close']
